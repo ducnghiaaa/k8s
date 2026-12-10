@@ -1,0 +1,11 @@
+.secrets/
+.DS_Store
+*.key
+*.pem
+*kubeconfig*
+admin.conf
+super-admin.conf
+*.tfstate*
+.terraform/
+*.tfvars
+.claude/settings.local.json
