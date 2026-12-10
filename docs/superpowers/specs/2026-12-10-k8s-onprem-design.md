@@ -29,7 +29,7 @@ Học và đi phỏng vấn bằng một cụm giống production nhất có th�
 | NVMe 256G | Có bad sector | Nơi đặt etcd. **Chưa thay được**, xem cách giảm rủi ro ở mục 8 |
 | SSD USB 500G | Chậm khi ghi nhiều | Không đặt etcd |
 | Mạng | 1G, `192.168.1.0/24` | |
-| Lab `k8s-lab` | VM 201–208 đang chạy | Bị thay thế |
+| Lab `k8s-lab` | VM 201–208 (đã xoá 10/12) | Được thay bằng cụm này |
 
 ## 3. Các phương án đã cân nhắc
 
@@ -141,7 +141,7 @@ Mã nằm ở repo public `ducnghiaaa/k8s`. **Mọi lệnh, file, commit đều 
 
 ## 8. Rủi ro
 
-- **NVMe có bad sector, chưa thay:** vùng lỗi đã biết nằm trong đĩa của VM 104, nên **giữ nguyên đĩa đó, không xoá**, để vùng lỗi không được cấp lại cho VM khác. Theo dõi `smartctl`, snapshot etcd mỗi giờ sang `utility-01` và chép về Mac. Lỗi mới xuất hiện thì chuyển etcd sang USB và chấp nhận chậm.
+- **NVMe có bad sector, chưa thay:** VM cũ đã xoá; ghi đè vùng trống một lần trước khi dựng. Theo dõi `smartctl` và log kernel, snapshot etcd mỗi giờ sang `utility-01` và chép về Mac. Lỗi mới xuất hiện thì chuyển etcd sang USB và chấp nhận chậm.
 - **etcd chậm** vì 3 member chung một đĩa: đo ở GĐ 0; không đạt thì xuống 1 control plane lúc bình thường, dựng 3 khi học HA.
 - **Thiếu RAM** khi bật đủ stack: giới hạn thời gian giữ metric và log; tắt Loki trước tiên.
 - **Một máy, một nguồn điện:** khi phỏng vấn nói rõ đây là HA ở mức node ảo.
