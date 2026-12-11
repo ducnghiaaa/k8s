@@ -24,3 +24,12 @@ Cả 5 VM: SSH bằng key, `cloud-init status: done`, `machine-id` và `product_
 - **Sửa:** trên VM, làm trống `/etc/machine-id`, chạy `systemd-machine-id-setup`, reboot. Trên template, làm trống file để mỗi bản clone tự sinh.
 - **Rút ra:** golden image phải dọn `machine-id`, SSH host key, trạng thái cloud-init, log.
 - **Chưa kiểm:** clone thử một VM mới từ template đã sửa.
+
+## Task 1: host và mạng
+
+- Đã xoá mọi VM cũ, giữ template 9000. `free -h` available sau khi xoá: 13 GiB.
+- Ghi đè 130 GB trống trên NVMe: không lỗi I/O, 87 MB/s.
+- Mốc theo dõi ổ: `Error Information Log Entries = 21`. Số `Media and Data Integrity Errors` ổ trả về vô nghĩa, không dùng.
+- DHCP (11/12): server `192.168.1.1`, lease 30 phút, một offer thử là `.48`.
+- Quét ping: `.230`, `.232`, `.233`, `.235`, `.240–.246` không có máy nào trả lời.
+- **Chưa xác nhận:** dải DHCP scope. Offer và ping không cho biết điểm cuối của dải; phải xem trên router.

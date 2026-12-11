@@ -37,12 +37,12 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 **Kết quả:** host còn ít nhất 13 GiB khả dụng, dải IP đã được xác nhận.
 
-- [ ] Ghi lại hiện trạng: `qm list`, `pvesm status`, `free -h`, `smartctl -a /dev/nvme0` (lưu số `Media and Data Integrity Errors`).
-- [ ] Vào router, xem DHCP scope. `.230–.246` phải nằm ngoài scope.
-- [ ] Kiểm VM cũ còn dữ liệu cần giữ không.
-- [ ] `qm stop` rồi `qm destroy <id> --purge` cho mọi VM cũ (201–208, 104, 105, 112). Giữ template 9000. **Đọc lại VMID trước mỗi lệnh.**
-- [ ] Ghi đè vùng trống NVMe (LV tạm 130G trên `pve/data`, `dd` số 0, rồi `lvremove`) để lỗi đĩa lộ ra trước khi đặt etcd. Xem `journalctl -k` và `smartctl`.
-- [ ] Kiểm: `qm list` chỉ còn 9000; `free -h` available ≥ 13 GiB.
+- [x] Ghi lại hiện trạng: `qm list`, `pvesm status`, `free -h`, `smartctl -a /dev/nvme0` (lưu số `Media and Data Integrity Errors`).
+- [ ] Vào router, xem DHCP scope. `.230–.246` phải nằm ngoài scope. (Chưa xác nhận, xem `docs/phase-0-notes.md`.)
+- [x] Kiểm VM cũ còn dữ liệu cần giữ không.
+- [x] `qm stop` rồi `qm destroy <id> --purge` cho mọi VM cũ (201–208, 104, 105, 112). Giữ template 9000. **Đọc lại VMID trước mỗi lệnh.**
+- [x] Ghi đè vùng trống NVMe (LV tạm 130G trên `pve/data`, `dd` số 0, rồi `lvremove`) để lỗi đĩa lộ ra trước khi đặt etcd. Xem `journalctl -k` và `smartctl`.
+- [x] Kiểm: `qm list` chỉ còn 9000; `free -h` available ≥ 13 GiB.
 
 **Câu hỏi phỏng vấn:** thin provisioning là gì, đầy thin pool thì chuyện gì xảy ra?
 
