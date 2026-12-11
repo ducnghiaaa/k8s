@@ -35,6 +35,8 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 ### Task 1: Dọn host
 
+**Trạng thái (11/12):** xong, trừ việc xác nhận DHCP scope trên router.
+
 **Kết quả:** host còn ít nhất 13 GiB khả dụng, dải IP đã được xác nhận.
 
 - [x] Ghi lại hiện trạng: `qm list`, `pvesm status`, `free -h`, `smartctl -a /dev/nvme0` (lưu số `Media and Data Integrity Errors`).
@@ -48,6 +50,8 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 ### Task 2: Tạo VM và đo đĩa
 
+**Trạng thái (11/12):** xong. Đĩa etcd đạt, biên mỏng (xem `docs/phase-0-notes.md`).
+
 **Kết quả:** 5 VM SSH được bằng key; đĩa etcd đạt chuẩn.
 
 - [x] Clone full từ 9000 theo bảng. Bắt đầu với `cp-01`, kiểm xong mới làm tiếp.
@@ -56,7 +60,7 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 - [x] Kiểm 5 máy khác `machine-id` và `product_uuid` (`/etc/machine-id`, `/sys/class/dmi/id/product_uuid`).
 - [x] Trên `cp-01`, đo fdatasync bằng `fio`: `--rw=write --ioengine=sync --fdatasync=1 --size=22m --bs=2300`.
 - [x] **Đạt:** p99 fdatasync < 10 ms. Không đạt thì dừng, ghi ADR về nơi đặt etcd.
-- [ ] Commit ghi chú kết quả đo vào `docs/`.
+- [x] Commit ghi chú kết quả đo vào `docs/`.
 
 **Câu hỏi phỏng vấn:** vì sao etcd nhạy với độ trễ fsync mà không phải băng thông?
 
