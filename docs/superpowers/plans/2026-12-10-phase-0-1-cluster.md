@@ -50,12 +50,12 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 **Kết quả:** 5 VM SSH được bằng key; đĩa etcd đạt chuẩn.
 
-- [ ] Clone full từ 9000 theo bảng. Bắt đầu với `cp-01`, kiểm xong mới làm tiếp.
-- [ ] Cloud-init: user của bạn, chỉ SSH key, IP tĩnh `/24`, gateway `.1`.
-- [ ] Kiểm từng VM: `ssh <ip> 'hostname; nproc; free -h; cloud-init status'` → `status: done`.
-- [ ] Kiểm 5 máy khác `machine-id` và `product_uuid` (`/etc/machine-id`, `/sys/class/dmi/id/product_uuid`).
-- [ ] Trên `cp-01`, đo fdatasync bằng `fio`: `--rw=write --ioengine=sync --fdatasync=1 --size=22m --bs=2300`.
-- [ ] **Đạt:** p99 fdatasync < 10 ms. Không đạt thì dừng, ghi ADR về nơi đặt etcd.
+- [x] Clone full từ 9000 theo bảng. Bắt đầu với `cp-01`, kiểm xong mới làm tiếp.
+- [x] Cloud-init: user của bạn, chỉ SSH key, IP tĩnh `/24`, gateway `.1`.
+- [x] Kiểm từng VM: `ssh <ip> 'hostname; nproc; free -h; cloud-init status'` → `status: done`.
+- [x] Kiểm 5 máy khác `machine-id` và `product_uuid` (`/etc/machine-id`, `/sys/class/dmi/id/product_uuid`).
+- [x] Trên `cp-01`, đo fdatasync bằng `fio`: `--rw=write --ioengine=sync --fdatasync=1 --size=22m --bs=2300`.
+- [x] **Đạt:** p99 fdatasync < 10 ms. Không đạt thì dừng, ghi ADR về nơi đặt etcd.
 - [ ] Commit ghi chú kết quả đo vào `docs/`.
 
 **Câu hỏi phỏng vấn:** vì sao etcd nhạy với độ trễ fsync mà không phải băng thông?
