@@ -35,12 +35,12 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 ### Task 1: Dọn host
 
-**Trạng thái (11/12):** xong, trừ việc xác nhận DHCP scope trên router.
+**Trạng thái (12/12):** xong. DHCP scope: chủ repo xác nhận đạt.
 
 **Kết quả:** host còn ít nhất 13 GiB khả dụng, dải IP đã được xác nhận.
 
 - [x] Ghi lại hiện trạng: `qm list`, `pvesm status`, `free -h`, `smartctl -a /dev/nvme0` (lưu số `Media and Data Integrity Errors`).
-- [ ] Vào router, xem DHCP scope. `.230–.246` phải nằm ngoài scope. (Chưa xác nhận, xem `docs/phase-0-notes.md`.)
+- [x] Vào router, xem DHCP scope. `.230–.246` phải nằm ngoài scope. (Chủ repo xác nhận đạt 12/12.)
 - [x] Kiểm VM cũ còn dữ liệu cần giữ không.
 - [x] `qm stop` rồi `qm destroy <id> --purge` cho mọi VM cũ (201–208, 104, 105, 112). Giữ template 9000. **Đọc lại VMID trước mỗi lệnh.**
 - [x] Ghi đè vùng trống NVMe (LV tạm 130G trên `pve/data`, `dd` số 0, rồi `lvremove`) để lỗi đĩa lộ ra trước khi đặt etcd. Xem `journalctl -k` và `smartctl`.
