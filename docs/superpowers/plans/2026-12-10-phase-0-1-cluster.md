@@ -66,16 +66,18 @@ Plan này cố ý **không có manifest viết sẵn**: nó cho tên, giá trị
 
 ### Task 3: Chuẩn bị node
 
+**Trạng thái (12/12):** xong trên cả 4 node, đã reboot và kiểm lại.
+
 **Kết quả:** `cp-01`, `infra-01`, `worker-01`, `worker-02` sẵn sàng cho kubeadm.
 
 Làm tay hoàn toàn trên `cp-01`, rồi lặp lại trên 3 máy kia.
 
-- [ ] Tắt swap, kể cả sau reboot.
-- [ ] Module `overlay`, `br_netfilter`; sysctl `net.ipv4.ip_forward=1`, `net.bridge.bridge-nf-call-iptables=1` (ghi vào file để giữ sau reboot).
-- [ ] Cài `containerd`, đặt `SystemdCgroup = true`.
-- [ ] Thêm repo `pkgs.k8s.io` nhánh `v1.35`; cài `kubeadm`, `kubelet`, `kubectl`; `apt-mark hold`.
-- [ ] Kiểm: `swapon --show` rỗng; `sysctl net.ipv4.ip_forward` = 1; `systemctl is-active containerd` = active; `kubeadm version` là 1.35.x.
-- [ ] Reboot `cp-01` và kiểm lại cả bốn.
+- [x] Tắt swap, kể cả sau reboot.
+- [x] Module `overlay`, `br_netfilter`; sysctl `net.ipv4.ip_forward=1`, `net.bridge.bridge-nf-call-iptables=1` (ghi vào file để giữ sau reboot).
+- [x] Cài `containerd`, đặt `SystemdCgroup = true`.
+- [x] Thêm repo `pkgs.k8s.io` nhánh `v1.35`; cài `kubeadm`, `kubelet`, `kubectl`; `apt-mark hold`.
+- [x] Kiểm: `swapon --show` rỗng; `sysctl net.ipv4.ip_forward` = 1; `systemctl is-active containerd` = active; `kubeadm version` là 1.35.x.
+- [x] Reboot `cp-01` và kiểm lại cả bốn.
 
 Tài liệu: *Installing kubeadm*, *Container Runtimes* (kubernetes.io).
 
