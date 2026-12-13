@@ -51,3 +51,23 @@ Kịch bản: tạo namespace `drill`, snapshot, tạo Deployment `after-snap`, 
 ## Đĩa host (14/12)
 
 `smartctl`: `Critical Warning` 0x00, `Error Information Log Entries` 21 (bằng mốc ở Task 1), `Available Spare` 98%, `Percentage Used` 11%, 39 °C. Lỗi I/O trong `dmesg` gần nhất ngày 07/12, không có lỗi mới.
+
+## Task 7: reboot cả host (14/12)
+
+Snapshot etcd trước, rồi `systemctl reboot` trên Proxmox. Không phải sửa tay gì.
+
+| Mốc | Giờ |
+|---|---|
+| Lệnh reboot | 00:27:42 |
+| Host mất ping | 00:28:17 |
+| Host SSH lại được | 00:28:58 |
+| `cp-01`, `infra-01`, `worker-01`, `worker-02`, `utility-01` boot | 00:28:57, 00:29:03, 00:29:08, 00:29:14, 00:29:22 |
+| VIP `healthz` ok | 00:29:28 |
+
+- **Gián đoạn:** khoảng 1 phút 46 giây từ lệnh reboot tới khi API trả lời.
+- VM lên theo VMID (chưa cấu hình `startup`), `onboot=1` cả 5.
+- Đạt: 4 node `Ready`, VIP ping được, pod đều `Running`, swap rỗng, không unit lỗi trên VM, Cilium 4/4.
+- `cilium-dbg status` báo 3/4 ngay sau boot là số cũ của lần probe đầu; vài phút sau 4/4.
+- Một pod coredns trên `worker-02` bị thay bằng pod mới trên `cp-01`. **Chưa rõ vì sao.**
+- Host: `openipmi.service` lỗi (không có `/dev/ipmi*`), không ảnh hưởng cụm. `smartctl` vẫn 21, không lỗi I/O.
+- Trạng thái `Ready` ngay sau boot có thể là số cũ trong etcd: đợi vài phút rồi mới kết luận.

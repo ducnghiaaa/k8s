@@ -136,12 +136,14 @@ Tài liệu: *Installing kubeadm*, *Container Runtimes* (kubernetes.io).
 
 ### Task 7: Reboot cả host
 
+**Trạng thái (14/12):** xong (xem `docs/phase-1-notes.md`). Bước đoán trước chưa làm.
+
 **Kết quả:** cụm tự trở lại sau mất điện.
 
 - [ ] Đoán trước thứ tự VM lên và thứ gì có thể hỏng.
-- [ ] Reboot host Proxmox.
-- [ ] Kiểm: 4 node `Ready`, VIP ping được, không pod nào kẹt, `swapon --show` rỗng trên mọi node.
-- [ ] Ghi ADR hoặc ghi chú nếu phải sửa tay. Cập nhật `docs/HANDOFF.md` (skill `lab-handoff`). Commit và push.
+- [x] Reboot host Proxmox.
+- [x] Kiểm: 4 node `Ready`, VIP ping được, không pod nào kẹt, `swapon --show` rỗng trên mọi node.
+- [x] Ghi ADR hoặc ghi chú nếu phải sửa tay. Cập nhật `docs/HANDOFF.md` (skill `lab-handoff`). Commit và push.
 
 ---
 
