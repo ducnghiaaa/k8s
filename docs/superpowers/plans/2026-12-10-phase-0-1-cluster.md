@@ -85,18 +85,20 @@ Tài liệu: *Installing kubeadm*, *Container Runtimes* (kubernetes.io).
 
 ### Task 4: kube-vip, kubeadm init, Cilium, join
 
+**Trạng thái (14/12):** xong (xem `docs/phase-1-notes.md`).
+
 **Kết quả:** 4 node `Ready`.
 
-- [ ] Tạo static pod kube-vip trên `cp-01`: chế độ ARP, `--controlplane`, `--leaderElection`, địa chỉ `192.168.1.230`, đúng tên interface (`ip -br a`).
-- [ ] Trước `init`: manifest kube-vip dùng `/etc/kubernetes/super-admin.conf`. Sau `init` xong: đổi về `admin.conf`. Ghi lại vì sao.
-- [ ] Viết `kubeadm-config.yaml`: `controlPlaneEndpoint: 192.168.1.230:6443`, hai CIDR ở trên, bỏ phase `addon/kube-proxy`.
-- [ ] `kubeadm init --config ... --upload-certs`.
-- [ ] Cài Cilium: `kubeProxyReplacement=true`, `k8sServiceHost=192.168.1.230`, `k8sServicePort=6443`, IPAM mode `kubernetes`.
-- [ ] Join `infra-01`, `worker-01`, `worker-02`.
-- [ ] `infra-01`: label `node-role.kubernetes.io/infra=` và taint `node-role=infra:NoSchedule`.
-- [ ] Chép kubeconfig về Mac thành file riêng, không đè `~/.kube/config`.
-- [ ] Kiểm: `kubectl get nodes` 4 `Ready`; `cilium status` OK; `cilium connectivity test` qua; không có pod `kube-proxy`.
-- [ ] Commit `kubeadm-config.yaml`, values Cilium, manifest kube-vip. **Không commit** token, certificate key, kubeconfig.
+- [x] Tạo static pod kube-vip trên `cp-01`: chế độ ARP, `--controlplane`, `--leaderElection`, địa chỉ `192.168.1.230`, đúng tên interface (`ip -br a`).
+- [x] Trước `init`: manifest kube-vip dùng `/etc/kubernetes/super-admin.conf`. Sau `init` xong: đổi về `admin.conf`. Ghi lại vì sao.
+- [x] Viết `kubeadm-config.yaml`: `controlPlaneEndpoint: 192.168.1.230:6443`, hai CIDR ở trên, bỏ phase `addon/kube-proxy`.
+- [x] `kubeadm init --config ... --upload-certs`.
+- [x] Cài Cilium: `kubeProxyReplacement=true`, `k8sServiceHost=192.168.1.230`, `k8sServicePort=6443`, IPAM mode `kubernetes`.
+- [x] Join `infra-01`, `worker-01`, `worker-02`.
+- [x] `infra-01`: label `node-role.kubernetes.io/infra=` và taint `node-role=infra:NoSchedule`.
+- [x] Chép kubeconfig về Mac thành file riêng, không đè `~/.kube/config`.
+- [x] Kiểm: `kubectl get nodes` 4 `Ready`; `cilium status` OK; `cilium connectivity test` qua; không có pod `kube-proxy`.
+- [x] Commit `kubeadm-config.yaml`, values Cilium, manifest kube-vip. **Không commit** token, certificate key, kubeconfig.
 
 **Câu hỏi phỏng vấn:** từ lúc `kubectl apply` tới lúc pod chạy, thành phần nào làm gì?
 
@@ -118,15 +120,17 @@ Tài liệu: *Installing kubeadm*, *Container Runtimes* (kubernetes.io).
 
 ### Task 6: Snapshot etcd và khôi phục
 
+**Trạng thái (14/12):** xong, trừ việc chép mỗi ngày về Mac (để sau).
+
 **Kết quả:** snapshot tự động mỗi giờ ra ngoài `cp-01`, và đã khôi phục thử một lần.
 
-- [ ] Viết script và systemd timer trên `cp-01`: `etcdctl snapshot save`, chép sang `utility-01`, giữ 24 bản gần nhất. (MinIO đến giai đoạn 3.)
-- [ ] Sao lưu cả `/etc/kubernetes/pki` sang nơi an toàn ngoài repo.
-- [ ] Kiểm: sau một giờ có file mới trên `utility-01`; `etcdutl snapshot status` đọc được.
-- [ ] Mỗi ngày chép một bản về Mac.
-- [ ] **Phá:** tạo namespace `drill`, đợi snapshot, xoá namespace, khôi phục bằng `etcdutl snapshot restore`.
-- [ ] **Đạt:** namespace `drill` quay lại. Ghi RTO, RPO. Commit script và ghi chép.
-- [ ] Đọc lại `smartctl`, so với số ở Task 1.
+- [x] Viết script và systemd timer trên `cp-01`: `etcdctl snapshot save`, chép sang `utility-01`, giữ 24 bản gần nhất. (MinIO đến giai đoạn 3.)
+- [x] Sao lưu cả `/etc/kubernetes/pki` sang nơi an toàn ngoài repo.
+- [x] Kiểm: sau một giờ có file mới trên `utility-01`; `etcdutl snapshot status` đọc được.
+- [ ] Mỗi ngày chép một bản về Mac. (Để sau.)
+- [x] **Phá:** tạo namespace `drill`, đợi snapshot, xoá namespace, khôi phục bằng `etcdutl snapshot restore`.
+- [x] **Đạt:** namespace `drill` quay lại. Ghi RTO, RPO. Commit script và ghi chép.
+- [x] Đọc lại `smartctl`, so với số ở Task 1.
 
 **Câu hỏi phỏng vấn:** snapshot etcd không khôi phục được thứ gì?
 
